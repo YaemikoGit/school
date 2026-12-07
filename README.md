@@ -6,13 +6,13 @@ Log analysis and diagnostic episode extraction for semiconductor test equipment,
 
 ## Project context
 
-Equipment-controller logs contain states, commands, responses, errors and multiline messages. PRISM will help domain experts review relevant occurrences together with their preceding context, then evaluate whether known causes can be classified from that evidence.
+Equipment-controller logs contain states, commands, responses, errors and multiline messages. This project will help domain experts review relevant occurrences together with their preceding context, then evaluate whether known causes can be classified from that evidence.
 
 A template is a recurring message pattern, not a diagnosis. Several occurrences may relate to the same incident. The intern develops the software; domain experts select useful signals, define the taxonomy and label cases.
 
 ## Repository approach
 
-Keep parsing and machine learning in **one PRISM repository**, with separate responsibilities and shared versioned data contracts. The current parser is the starting point; ML should be added as a separate package when that phase starts, without duplicating parsing logic.
+Keep parsing and machine learning in **one project repository**, with separate responsibilities and shared versioned data contracts. The current parser is the starting point; ML should be added as a separate package when that phase starts, without duplicating parsing logic.
 
 This README describes the intended repository. Planned modules are not necessarily implemented.
 
