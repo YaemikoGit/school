@@ -32,7 +32,7 @@ experiments/
 
 # dx testing
 Logs/
-template-summary/
+#template-summary/
 trace-log/
 DEVELOPMENT_CHECKS_AND_TRACE.md
 plan.md
