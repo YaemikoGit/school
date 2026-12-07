@@ -1,0 +1,4 @@
+rule_id,component,level,state,selected,reason
+TR001,MODULE_G:WORKFLOW_ENGINE,Error,PAUSE_TESTER_ERROR,Yes,Pause command not acknowledged
+TR002,MODULE_G:WORKFLOW_ENGINE,Error,SETUP_EQUIPMENT_ERROR,Yes,Equipment setup timeout
+TR003,MODULE_G:WORKFLOW_ENGINE,Error,START_RUN_HANDLER_ERROR,Yes,Handler START command failure

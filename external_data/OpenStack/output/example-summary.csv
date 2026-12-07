@@ -1,0 +1,54 @@
+count,state,level,component,cluster_id,match_status,template
+2,,CRITICAL,keystonemiddleware.auth_token,44,matched,[req-<GUID> 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] Unable to validate token: Failed to fetch token data from identity server
+64,,ERROR,oslo_service.periodic_task,28,matched,"File <*> line <NUMBER>, in <*>"
+8,,ERROR,oslo_service.periodic_task,42,matched,
+8,,ERROR,oslo_service.periodic_task,38,matched,Command: /usr/bin/python -m oslo_concurrency.prlimit --as=<NUMBER> --cpu=<NUMBER> -- env LC_ALL=C LANG=C qemu-img info /var/lib/nova/instances/<GUID>/disk
+8,,ERROR,oslo_service.periodic_task,39,matched,Exit code: <NUMBER>
+8,,ERROR,oslo_service.periodic_task,37,matched,InvalidDiskInfo: Disk info file is invalid: qemu-img failed to execute on /var/lib/nova/instances/<GUID>/disk : Unexpected error while running command.
+8,,ERROR,oslo_service.periodic_task,41,matched,"Stderr: u""qemu-img: Could not open '/var/lib/nova/instances/<GUID>/disk': Could not open '/var/lib/nova/instances/<GUID>/disk': No such file or directory\n"""
+8,,ERROR,oslo_service.periodic_task,40,matched,Stdout: u''
+8,,ERROR,oslo_service.periodic_task,27,matched,Traceback (most recent call last):
+8,,ERROR,oslo_service.periodic_task,26,matched,[req-<GUID> - - - - -] Error during ComputeManager._run_image_cache_manager_pass
+8,,ERROR,oslo_service.periodic_task,35,matched,"backing_file = images.qemu_img_info(path, format).backing_file"
+8,,ERROR,oslo_service.periodic_task,34,matched,disk_path)
+8,,ERROR,oslo_service.periodic_task,33,matched,inuse_backing_images = self._list_backing_images()
+8,,ERROR,oslo_service.periodic_task,36,matched,raise exception.InvalidDiskInfo(reason=msg)
+8,,ERROR,oslo_service.periodic_task,32,matched,"self._age_and_verify_cached_images(context, all_instances, base_dir)"
+8,,ERROR,oslo_service.periodic_task,30,matched,"self.driver.manage_image_cache(context, filtered_instances)"
+8,,ERROR,oslo_service.periodic_task,31,matched,"self.image_cache_manager.update(context, all_instances)"
+8,,ERROR,oslo_service.periodic_task,29,matched,"task(self, context)"
+2,,ERROR,keystonemiddleware.auth_token,43,matched,[req-<GUID> 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] Bad response code while validating token: <NUMBER>
+3059,,WARNING,nova.virt.libvirt.imagecache,2,matched,[req-<GUID> <*> <*> - - -] <*> <*> <*> <*>
+45,,WARNING,nova.compute.manager,4,matched,"[req-<GUID> - - - - -] While synchronizing instance power states, found <NUMBER> instances in the database and <NUMBER> instances on the hypervisor."
+12,,WARNING,nova.virt.libvirt.driver,24,matched,"[req-<GUID> - - - - -] couldn't obtain the vcpu count from domain id: <GUID>, exception: Requested operation is not valid: cpu affinity is not supported"
+2,,WARNING,keystonemiddleware.auth_token,12,matched,[req-<GUID> 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] <*> <*> <*> <*> <*> <*> <*> <*>
+78330,,INFO,nova.osapi_compute.wsgi.server,1,matched,"[req-<GUID> <*> <*> - - -] <*> <*> <*> HTTP/<NUMBER>"" status: <NUMBER> len: <NUMBER> time: <NUMBER>"
+15094,,INFO,nova.virt.libvirt.imagecache,2,matched,[req-<GUID> <*> <*> - - -] <*> <*> <*> <*>
+12390,,INFO,nova.compute.claims,19,matched,[req-<GUID> 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: <GUID>] <*> <*> <*> <*> <*> <*> <*>
+12043,,INFO,nova.virt.libvirt.imagecache,7,matched,[req-<GUID> - - - - -] <*> <*> <*> <*> <*>
+12043,,INFO,nova.virt.libvirt.imagecache,8,matched,"[req-<GUID> - - - - -] image <GUID> at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): in use: on this node <NUMBER> local, <NUMBER> on other nodes sharing this instance storage"
+11207,,INFO,nova.metadata.wsgi.server,1,matched,"[req-<GUID> <*> <*> - - -] <*> <*> <*> HTTP/<NUMBER>"" status: <NUMBER> len: <NUMBER> time: <NUMBER>"
+9196,,INFO,nova.metadata.wsgi.server,14,matched,"[-] <*> ""GET <*> HTTP/<NUMBER>"" status: <NUMBER> len: <NUMBER> time: <NUMBER>"
+8264,,INFO,nova.compute.manager,5,matched,[req-<GUID> <*> <*> - - -] [instance: <GUID>] <*> <*> <*> <*>
+4130,,INFO,nova.compute.manager,11,matched,[req-<GUID> 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: <GUID>] Took <NUMBER> seconds to <*> the instance on the hypervisor.
+4130,,INFO,nova.virt.libvirt.driver,10,matched,[-] [instance: <GUID>] Instance <*> successfully.
+4128,,INFO,nova.virt.libvirt.driver,5,matched,[req-<GUID> <*> <*> - - -] [instance: <GUID>] <*> <*> <*> <*>
+3984,,INFO,nova.compute.manager,6,matched,[req-<GUID> - - - - -] [instance: <GUID>] During sync_power_state the instance has a pending task (spawning). Skip.
+3478,,INFO,nova.compute.resource_tracker,20,matched,[req-<GUID> - - - - -] <*> <*> <*> <*> <*> <*> <*> <*>
+2067,,INFO,nova.compute.manager,3,matched,[-] [instance: <GUID>] VM Stopped (Lifecycle Event)
+2066,,INFO,nova.compute.manager,12,matched,[req-<GUID> 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] <*> <*> <*> <*> <*> <*> <*> <*>
+2066,,INFO,nova.virt.libvirt.driver,2,matched,[req-<GUID> <*> <*> - - -] <*> <*> <*> <*>
+2065,,INFO,nova.api.openstack.compute.server_external_events,9,matched,[req-<GUID> f7b8d1f1d4d44643b07fa10ca7d021fb e9746973ac574c6b8a9e8857f56a7608 - - -] Creating event network-vif-plugged:<GUID> for instance <GUID>
+2065,,INFO,nova.compute.claims,18,matched,"[req-<GUID> 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: <GUID>] Attempting claim: memory <NUMBER> MB, disk <NUMBER> GB, vcpus <NUMBER> CPU"
+2065,,INFO,nova.compute.claims,2,matched,[req-<GUID> <*> <*> - - -] <*> <*> <*> <*>
+2065,,INFO,nova.compute.manager,15,matched,[req-<GUID> <*> 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: <GUID>] Took <NUMBER> seconds to deallocate network for instance.
+2064,,INFO,nova.api.openstack.wsgi,16,matched,[req-<GUID> f7b8d1f1d4d44643b07fa10ca7d021fb e9746973ac574c6b8a9e8857f56a7608 - - -] HTTP exception thrown: No instances found for any event
+2064,,INFO,nova.compute.manager,2,matched,[req-<GUID> <*> <*> - - -] <*> <*> <*> <*>
+2064,,INFO,nova.virt.libvirt.imagecache,17,matched,[req-<GUID> - - - - -] <*> <*> <*> <*> <*> <*>
+1739,,INFO,nova.compute.resource_tracker,7,matched,[req-<GUID> - - - - -] <*> <*> <*> <*> <*>
+1739,,INFO,nova.compute.resource_tracker,21,matched,[req-<GUID> - - - - -] Final resource view: name=cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us phys_ram=64172MB <*> phys_disk=15GB <*> total_vcpus=<NUMBER> used_vcpus=<NUMBER> pci_stats=[]
+995,,INFO,nova.virt.libvirt.imagecache,23,matched,[req-<GUID> - - - - -] Base or swap file too young to remove: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+502,,INFO,nova.scheduler.host_manager,17,matched,[req-<GUID> - - - - -] <*> <*> <*> <*> <*> <*>
+364,,INFO,nova.scheduler.host_manager,22,matched,[req-<GUID> - - - - -] The instance sync for host 'cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us' did not match. Re-created its InstanceList.
+69,,INFO,nova.compute.manager,13,matched,[-] [instance: <GUID>] During sync_power_state the instance has a pending task <*> Skip.
+30,,INFO,nova.compute.manager,25,matched,[req-<GUID> - - - - -] Running instance usage audit for host cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us from <*> <NUMBER>:<NUMBER>:<NUMBER> to <*> <NUMBER>:<NUMBER>:00. <NUMBER> instances.

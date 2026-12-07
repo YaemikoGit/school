@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prism-log-analysis"
+version = "0.1.0"
+description = "Log template discovery and diagnostic episode extraction for semiconductor test equipment"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "drain3==0.9.11",
+]
+
+[project.scripts]
+prism-catalogue = "src.parser.drain3_log_templates:main"
+prism-checks = "src.parser.checks:main"
+prism-trace = "src.parser.log_parser.trace_cli:main"
+prism-episodes = "src.parser.log_parser.episodes.episode_extractor:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+namespaces = true

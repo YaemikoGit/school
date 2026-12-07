@@ -1,0 +1,51 @@
+[
+  {
+    "episode_id": "E001",
+    "source_file": "configuration_service.log",
+    "start_time": "2026-11-20 09:15:06",
+    "end_time": "2026-11-20 09:15:18",
+    "duration_seconds": 12.0,
+    "main_component": "ValidationService",
+    "main_state": "LOAD_CONFIG",
+    "trigger_level": "Error",
+    "trigger_messages": [
+      "[Error] [ValidationService] [LOAD_CONFIG] Configuration validation failed for field: DeviceProfile",
+      "[Error] [ConfigService] [LOAD_CONFIG] Failed to load configuration: ValidationError",
+      "[Error] [ValidationService] [LOAD_CONFIG] Configuration validation failed for field: DeviceProfile"
+    ],
+    "related_messages": [
+      "[Warning] [ConfigService] [LOAD_CONFIG] Configuration reload initiated"
+    ],
+    "record_count": 5,
+    "trigger_count": 3,
+    "recovery_detected": true,
+    "recovery_message": "[Information] [ConfigService] [RECOVERY] Previous configuration restored",
+    "start_line": 4,
+    "end_line": 10,
+    "review_status": "PENDING",
+    "root_cause": "UNCONFIRMED"
+  },
+  {
+    "episode_id": "E002",
+    "source_file": "configuration_service.log",
+    "start_time": "2026-11-20 09:20:03",
+    "end_time": "2026-11-20 09:20:06",
+    "duration_seconds": 3.0,
+    "main_component": "ValidationService",
+    "main_state": "LOAD_CONFIG",
+    "trigger_level": "Error",
+    "trigger_messages": [
+      "[Error] [ValidationService] [LOAD_CONFIG] Configuration validation failed for field: DeviceProfile",
+      "[Error] [ConfigService] [LOAD_CONFIG] Failed to load configuration: ValidationError"
+    ],
+    "related_messages": [],
+    "record_count": 2,
+    "trigger_count": 2,
+    "recovery_detected": false,
+    "recovery_message": "",
+    "start_line": 12,
+    "end_line": 13,
+    "review_status": "PENDING",
+    "root_cause": "UNCONFIRMED"
+  }
+]

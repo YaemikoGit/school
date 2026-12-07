@@ -1,0 +1,39 @@
+# Local Python virtual environment
+.venv/
+
+# Local .vscode settings
+.vscode/
+
+# Local Copilot customizations
+.github/copilot-instructions.md
+.github/agents/
+.github/skills/
+
+# Python bytecode and cache
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+
+# Python package and build artifacts
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local experiment data
+experiments/
+
+# dx testing
+Logs/
+template-summary/
+trace-log/
+DEVELOPMENT_CHECKS_AND_TRACE.md
+plan.md
+prism-venv
