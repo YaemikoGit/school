@@ -8,7 +8,7 @@ import argparse
 import csv
 import json
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field, fields
 from datetime import datetime
 from pathlib import Path
 from typing import Iterable
@@ -18,6 +18,24 @@ from ..reader import iter_log_lines
 
 TIMESTAMP_FORMAT = "%d-%m-%Y %H:%M:%S:%f"
 RECOVERY_PATTERN = re.compile(r"\b(recover(ed|y)?|restored|resumed|connected)\b", re.IGNORECASE)
+
+
+@dataclass
+class EpisodeRecord:
+    """One assembled log record retained inside a candidate episode."""
+
+    episode_id: str
+    record_order: int
+    record_role: str
+    timestamp: str
+    source_file: str
+    start_line: int
+    end_line: int
+    thread: str
+    state: str
+    level: str
+    component: str
+    message: str
 
 
 @dataclass
@@ -40,6 +58,8 @@ class Episode:
     end_line: int
     review_status: str = "PENDING"
     root_cause: str = "UNCONFIRMED"
+    # Detailed records are exported separately to candidate_episode_records.csv.
+    episode_records: list[EpisodeRecord] = field(default_factory=list)
 
 
 def _timestamp(record: LogRecord) -> datetime | None:
@@ -66,15 +86,54 @@ def _record_summary(record: LogRecord) -> str:
     return f"[{h.level}] [{h.component}] [{h.state}] {h.body.strip()}"
 
 
-def _make_episode(records: list[LogRecord], episode_number: int, recovery: LogRecord | None) -> Episode:
-    triggers = [r for r in records if _is_trigger(r, {"error", "critical", "fatal"})]
+def _make_episode(
+    records: list[LogRecord],
+    episode_number: int,
+    recovery: LogRecord | None,
+    trigger_levels: set[str],
+) -> Episode:
+    triggers = [r for r in records if _is_trigger(r, trigger_levels)]
     first_time = _timestamp(records[0])
     last_record = recovery or records[-1]
     last_time = _timestamp(last_record)
     first_header = next(r.header for r in triggers if r.header is not None)
     assert first_time is not None and last_time is not None
+
+    episode_id = f"E{episode_number:03d}"
+    episode_members = list(records)
+    if recovery is not None:
+        episode_members.append(recovery)
+
+    detailed_records: list[EpisodeRecord] = []
+    for order, record in enumerate(episode_members, start=1):
+        header = record.header
+        timestamp = _timestamp(record)
+        if record is recovery:
+            role = "RECOVERY"
+        elif _is_trigger(record, trigger_levels):
+            role = "TRIGGER"
+        else:
+            role = "RELATED"
+
+        detailed_records.append(
+            EpisodeRecord(
+                episode_id=episode_id,
+                record_order=order,
+                record_role=role,
+                timestamp=timestamp.isoformat(sep=" ") if timestamp else "",
+                source_file=str(record.start_path),
+                start_line=record.start_line,
+                end_line=record.end_line,
+                thread=header.thread if header else "",
+                state=header.state if header else "",
+                level=header.level if header else "",
+                component=header.component if header else "",
+                message=record.body,
+            )
+        )
+
     return Episode(
-        episode_id=f"E{episode_number:03d}",
+        episode_id=episode_id,
         source_file=str(records[0].start_path.name),
         start_time=first_time.isoformat(sep=" "),
         end_time=last_time.isoformat(sep=" "),
@@ -84,12 +143,13 @@ def _make_episode(records: list[LogRecord], episode_number: int, recovery: LogRe
         trigger_level=first_header.level,
         trigger_messages=[_record_summary(r) for r in triggers],
         related_messages=[_record_summary(r) for r in records if r not in triggers],
-        record_count=len(records) + (1 if recovery else 0),
+        record_count=len(episode_members),
         trigger_count=len(triggers),
         recovery_detected=recovery is not None,
         recovery_message=_record_summary(recovery) if recovery else "",
-        start_line=records[0].start_line,
-        end_line=(recovery or records[-1]).end_line,
+        start_line=episode_members[0].start_line,
+        end_line=episode_members[-1].end_line,
+        episode_records=detailed_records,
     )
 
 
@@ -115,7 +175,7 @@ def extract_candidate_episodes(
     def flush(recovery: LogRecord | None = None) -> None:
         nonlocal active, last_trigger_time, last_trigger_key
         if active:
-            episodes.append(_make_episode(active, len(episodes) + 1, recovery))
+            episodes.append(_make_episode(active, len(episodes) + 1, recovery, levels))
         active = []
         last_trigger_time = None
         last_trigger_key = None
@@ -150,20 +210,60 @@ def extract_candidate_episodes(
     return episodes
 
 
-def write_outputs(episodes: list[Episode], output_dir: Path) -> tuple[Path, Path]:
+def write_outputs(
+    episodes: list[Episode],
+    output_dir: Path,
+) -> tuple[Path, Path, Path]:
+    """Write episode summaries, JSON detail, and one-row-per-record CSV."""
     output_dir.mkdir(parents=True, exist_ok=True)
     json_path = output_dir / "candidate_episodes.json"
     csv_path = output_dir / "candidate_episodes.csv"
+    records_csv_path = output_dir / "candidate_episode_records.csv"
+
+    # JSON retains both the episode summary and its nested record details.
     payload = [asdict(episode) for episode in episodes]
     json_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+    # Keep the summary CSV at one row per episode.
+    summary_fields = [
+        item.name for item in fields(Episode)
+        if item.name != "episode_records"
+    ]
     with csv_path.open("w", newline="", encoding="utf-8-sig") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(payload[0].keys()) if payload else list(Episode.__dataclass_fields__))
+        writer = csv.DictWriter(stream, fieldnames=summary_fields)
         writer.writeheader()
-        for row in payload:
+        for episode in episodes:
+            row = asdict(episode)
+            row.pop("episode_records", None)
             row["trigger_messages"] = " | ".join(row["trigger_messages"])
             row["related_messages"] = " | ".join(row["related_messages"])
             writer.writerow(row)
-    return csv_path, json_path
+
+    # Detailed CSV: one row for each assembled record in each episode.
+    record_fields = [
+        "episode_id",
+        "record_order",
+        "record_role",
+        "timestamp",
+        "source_file",
+        "start_line",
+        "end_line",
+        "thread",
+        "state",
+        "level",
+        "component",
+        "message",
+    ]
+    with records_csv_path.open(
+        "w", newline="", encoding="utf-8-sig"
+    ) as stream:
+        writer = csv.DictWriter(stream, fieldnames=record_fields)
+        writer.writeheader()
+        for episode in episodes:
+            for record in episode.episode_records:
+                writer.writerow(asdict(record))
+
+    return csv_path, json_path, records_csv_path
 
 
 def main() -> None:
@@ -176,11 +276,12 @@ def main() -> None:
         parser.error(f"Input file does not exist: {args.log_file}")
     records = list(assemble_messages(iter_log_lines([args.log_file])))
     episodes = extract_candidate_episodes(records, max_trigger_gap_seconds=args.max_trigger_gap)
-    csv_path, json_path = write_outputs(episodes, args.output_dir)
+    csv_path, json_path, records_csv_path = write_outputs(episodes, args.output_dir)
     print(f"Parsed records: {len(records)}")
     print(f"Candidate episodes: {len(episodes)}")
     print(f"CSV: {csv_path}")
     print(f"JSON: {json_path}")
+    print(f"Episode records CSV: {records_csv_path}")
 
 
 if __name__ == "__main__":
